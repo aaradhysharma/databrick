@@ -1,0 +1,8 @@
+#!/bin/sh
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\\bump_version.ps1
+if [ $? -ne 0 ]; then
+  echo "Pre-commit: version bump failed" >&2
+  exit 1
+fi
+git add VERSION
+exit 0
